@@ -1,0 +1,41 @@
+<Window x:Class="GreenhouseSecurity.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="АИС теплицы — Система безопасности" Height="720" Width="920" WindowStartupLocation="CenterScreen">
+  <Grid Margin="10">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="38"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+    <GroupBox Grid.Column="0" Margin="0,0,5,5" Header="Электропитание (Uss 220 В ±10%, Kp 0,80…0,99)">
+      <StackPanel><TextBlock x:Name="PowerInfo" FontFamily="Consolas" Text="—"/><TextBlock x:Name="PowerStatus" FontWeight="Bold" Margin="0,6,0,0"/></StackPanel>
+    </GroupBox>
+    <GroupBox Grid.Column="1" Margin="5,0,0,5" Header="Температура (норма +15…+30 °C)">
+      <StackPanel><TextBlock x:Name="TempInfo" FontFamily="Consolas" Text="—"/><TextBlock x:Name="AlarmStatus" FontWeight="Bold" Margin="0,6,0,0"/><TextBlock x:Name="CurtainText" Margin="0,4,0,0"/></StackPanel>
+    </GroupBox>
+    <GroupBox Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,5" Header="Доступ в теплицу и ворота">
+      <StackPanel>
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="Табельный номер:" VerticalAlignment="Center"/>
+          <TextBox x:Name="TabNumber" Width="100" Margin="8,0"/>
+          <Button Content="Пропустить" Click="TryEnter" Padding="10,2"/>
+          <CheckBox x:Name="UvCheckBox" Content="УФ и CO₂" Margin="20,0,0,0" Checked="UvChanged" Unchecked="UvChanged"/>
+          <CheckBox x:Name="GateCheckBox" Content="Ворота открыты" Margin="20,0,0,0" Checked="GateChanged" Unchecked="GateChanged"/>
+          <CheckBox x:Name="DoorCheckBox" Content="Дверь тамбура открыта" Margin="20,0,0,0" Checked="GateChanged" Unchecked="GateChanged"/>
+        </StackPanel>
+        <TextBlock x:Name="AccessStatus" FontWeight="Bold" Margin="0,8,0,0"/>
+      </StackPanel>
+    </GroupBox>
+    <GroupBox Grid.Row="2" Grid.ColumnSpan="2" Margin="0,0,0,5" Header="Потребление электроэнергии по подсистемам">
+      <TextBlock x:Name="EnergyText" FontFamily="Consolas"/>
+    </GroupBox>
+    <Border x:Name="Banner" Grid.Row="3" Grid.ColumnSpan="2" Background="Red" Padding="6" Margin="0,0,0,5">
+      <TextBlock x:Name="BannerText" Foreground="White" FontWeight="Bold" HorizontalAlignment="Center"/>
+    </Border>
+    <GroupBox Grid.Row="4" Grid.ColumnSpan="2" Padding="4" Header="Журнал событий ОРС (коды: 1 — питание, 2 — температура, 3 — ворота, 4 — завеса, 5 — УФ/CO₂, 11/12 — доступ)">
+      <DataGrid x:Name="EventGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False">
+        <DataGrid.Columns>
+          <DataGridTextColumn Header="Код" Binding="{Binding Code}" Width="50"/>
+          <DataGridTextColumn Header="Время" Binding="{Binding Time, StringFormat=dd-MM-yyyy HH:mm:ss}" Width="150"/>
+          <DataGridTextColumn Header="Табельный номер" Binding="{Binding Tab}" Width="120"/>
+          <DataGridTextColumn Header="Событие" Binding="{Binding Text}" Width="*"/>
+        </DataGrid.Columns>
+      </DataGrid>
+    </GroupBox>
+  </Grid>
+</Window>
